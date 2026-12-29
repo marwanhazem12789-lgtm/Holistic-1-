@@ -1,0 +1,6 @@
+@Holistic_1__HostAddress = http://localhost:5214
+
+GET {{Holistic_1__HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
