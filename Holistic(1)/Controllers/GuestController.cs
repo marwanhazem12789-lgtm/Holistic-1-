@@ -86,45 +86,29 @@ namespace Holistic_1_.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateGuest(int id,UpdateGuest dto)
+        public async Task<IActionResult> UpdateGuest(int id, UpdateGuest dto)
         {
             var guest = await GuestRepo.GetById(id);
 
             if (guest == null)
-            {
                 return NotFound();
-            }
 
             guest.Name = dto.Name;
             guest.Email = dto.Email;
 
             if (dto.Room != null)
             {
-                if (guest.Room == null)
-                {
-                    guest.Room = new Room();
-                }
-
+              
                 guest.Room.RoomNumber = dto.Room.RoomNumber;
                 guest.Room.Type = dto.Room.Type;
             }
-
             if (dto.StaffIds != null)
             {
-                var staffList = new List<Staff>();
+                guest.Guest_Staffs.Clear();
 
-                foreach (var staffId in dto.StaffIds.Distinct())
+                foreach (int staffId in dto.StaffIds.Distinct())
                 {
                     var staff = await StaffRepo.GetById(staffId);
-
-                    if (staff == null)
-                        return BadRequest();
-
-                    staffList.Add(staff);
-                }
-
-                foreach (var staff in staffList)
-                {
                     guest.Guest_Staffs.Add(new Guest_Staff
                     {
                         GuestId = guest.Id,
